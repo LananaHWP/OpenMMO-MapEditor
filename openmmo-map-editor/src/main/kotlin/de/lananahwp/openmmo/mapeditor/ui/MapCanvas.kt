@@ -82,6 +82,9 @@ class MapCanvas(
   /** Whether the per-block grid overlay is drawn. */
   var showGrid: Boolean = true
 
+  /** Independent event rectangles in local tiles; never included in terrain exports. */
+  var eventAreas: List<java.awt.Rectangle> = emptyList()
+
   var showEventOverlay: Boolean = false
     set(value) {
       field = value
@@ -385,7 +388,15 @@ override fun mousePressed(e: MouseEvent) {
             (10 * 16 * zoom).toInt(), (9 * 16 * zoom).toInt())
       }
     }
-    if (showEventOverlay) drawEventOverlay(g2)
+    if (showEventOverlay) {
+      for (area in eventAreas) {
+        g2.color = Color(60, 180, 245, 65)
+        g2.fillRect((area.x * 16 * zoom).toInt(), (area.y * 16 * zoom).toInt(), (area.width * 16 * zoom).toInt(), (area.height * 16 * zoom).toInt())
+        g2.color = Color(80, 200, 255)
+        g2.drawRect((area.x * 16 * zoom).toInt(), (area.y * 16 * zoom).toInt(), (area.width * 16 * zoom).toInt(), (area.height * 16 * zoom).toInt())
+      }
+      drawEventOverlay(g2)
+    }
     if (selectionMode) drawSelection(g2)
   }
 

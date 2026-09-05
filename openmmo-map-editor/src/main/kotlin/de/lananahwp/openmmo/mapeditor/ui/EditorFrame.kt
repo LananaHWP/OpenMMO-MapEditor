@@ -1,6 +1,7 @@
 package de.lananahwp.openmmo.mapeditor.ui
 
 import de.lananahwp.openmmo.mapeditor.core.DecompBase
+import de.lananahwp.openmmo.mapeditor.eventstudio.EditorMapAddress
 import de.lananahwp.openmmo.mapeditor.core.MapRenderer
 import de.lananahwp.openmmo.mapeditor.core.NdsTileset
 import de.lananahwp.openmmo.mapeditor.core.RenderOverlay
@@ -194,6 +195,8 @@ class EditorFrame(decompDirs: List<File>) : JFrame("OpenMMO Map Editor") {
   private val metatileContainer = JPanel(BorderLayout())
   private val headerContainer = JPanel(BorderLayout())
   private val eventsPanel = EventsPanel()
+  private val eventStudioPanel = EventStudioPanel()
+  private val mainTabs = JTabbedPane()
   private var selector: MetatileSelector? = null
   private var selectorHolder: ProjectHolder? = null
   private var prefabPanel: PrefabPanel? = null
@@ -247,7 +250,7 @@ class EditorFrame(decompDirs: List<File>) : JFrame("OpenMMO Map Editor") {
   init {
     defaultCloseOperation = DO_NOTHING_ON_CLOSE
     rootPane.registerKeyboardAction(
-        { if (currentNdsMap != null) removeSelectedNdsObject() },
+        { if (currentNdsMap != null && mainTabs.selectedComponent !== eventStudioPanel) removeSelectedNdsObject() },
         KeyStroke.getKeyStroke("DELETE"),
         javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW,
     )
@@ -278,7 +281,7 @@ class EditorFrame(decompDirs: List<File>) : JFrame("OpenMMO Map Editor") {
     addWindowListener(
         object : WindowAdapter() {
           override fun windowClosing(e: WindowEvent) {
-            if (confirmMapChange()) {
+            if (eventStudioPanel.confirmClose() && confirmMapChange()) {
               persistWindowGeometry()
               dispose()
             }
@@ -292,7 +295,6 @@ class EditorFrame(decompDirs: List<File>) : JFrame("OpenMMO Map Editor") {
     leftTabs.preferredSize = Dimension(280, 0)
 
     // Build editing tabs.
-    val mainTabs = JTabbedPane()
     mapCards.add(buildMapTab(), "gba")
     mapCards.add(buildNdsMapPanel(), "nds")
     headerCards.add(headerContainer, "gba")
@@ -302,6 +304,7 @@ class EditorFrame(decompDirs: List<File>) : JFrame("OpenMMO Map Editor") {
     mainTabs.addTab("Map", mapCards)
     mainTabs.addTab("Header", headerCards)
     mainTabs.addTab("Events", eventsCards)
+    mainTabs.addTab("Event Studio", eventStudioPanel)
 
     eventsPanel.onAddWarp = { addWarpFromDialog() }
     eventsPanel.onRemoveWarp = { removeWarp(it) }
@@ -717,6 +720,7 @@ class EditorFrame(decompDirs: List<File>) : JFrame("OpenMMO Map Editor") {
     file.addSeparator()
     file.add(JMenuItem("Export Map Image…").apply { addActionListener { exportImage() } })
     bar.add(file)
+    bar.add(eventStudioPanel.menu())
 
     val edit = JMenu("Edit")
     edit.add(
@@ -1332,6 +1336,10 @@ class EditorFrame(decompDirs: List<File>) : JFrame("OpenMMO Map Editor") {
     v.walkSurfaceTriangles = currentNdsWalkSurfaces()
     v.modelTextures = ref.holder.project.texturesFor(map)
     v.modelPalettes = ref.holder.project.palettesFor(map)
+    eventStudioPanel.showNdsMap(
+        EditorMapAddress(ref.holder.project.family.romType, map.mapId and 0xFF, map.mapId ushr 8,
+            map.name, map.grid.cols, map.grid.rows),
+        map.grid, v.modelTriangles, v.modelTextures, v.modelPalettes)
     ndsHeaderPanel.setMap(map)
     ndsEventsPanel.setMap(map)
     selectedNdsPropId = null
@@ -1506,6 +1514,9 @@ class EditorFrame(decompDirs: List<File>) : JFrame("OpenMMO Map Editor") {
     val map = currentMap ?: return
     val holder = currentHolder ?: return
     canvas.mapImage = holder.renderer.renderMap(map.layout, overlay)
+    eventStudioPanel.showGbaMap(
+        EditorMapAddress.gba(holder.project.region.regionId, map.exportGroupIndex, map.exportMapIndex,
+            map.sourceDirName, map.layout.width, map.layout.height), canvas.mapImage!!)
   }
 
   private fun paintBlock(x: Int, y: Int, brushValue: Int) {

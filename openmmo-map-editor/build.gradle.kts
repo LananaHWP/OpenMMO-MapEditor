@@ -8,6 +8,7 @@ repositories {
 }
 
 dependencies {
+  implementation("com.google.code.gson:gson:2.13.2")
   implementation("org.jogamp.jogl:jogl-all:2.6.0")
   implementation("org.jogamp.jogl:jogl-all:2.6.0:natives-windows-amd64")
   implementation("org.jogamp.gluegen:gluegen-rt:2.6.0")

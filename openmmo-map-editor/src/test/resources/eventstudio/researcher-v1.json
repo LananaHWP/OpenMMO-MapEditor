@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "eventId": "00000000-0000-4000-8000-000000000101",
+  "revision": 0,
+  "title": "Missing researcher",
+  "description": "Synthetic nonzero-origin outdoor fixture",
+  "schedule": {
+    "kind": "DURATION_FROM_PUBLICATION",
+    "durationSeconds": 86400
+  },
+  "maps": [
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "regionId": 3,
+      "bankId": 16,
+      "mapId": 0,
+      "catalogRevision": "synthetic-v1",
+      "sourceKey": "synthetic/outdoor",
+      "frame": {
+        "originX": 800,
+        "originY": 640,
+        "width": 32,
+        "height": 24,
+        "runtimeFrame": "GLOBAL_TILES",
+        "verified": true
+      }
+    }
+  ],
+  "placements": [
+    {
+      "id": "00000000-0000-4000-8000-000000000103",
+      "mapRefId": "00000000-0000-4000-8000-000000000102",
+      "name": "Ranger",
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "spriteRegion": 2,
+      "graphicsId": 7,
+      "facing": "SOUTH",
+      "interactionRootId": "00000000-0000-4000-8000-000000000111",
+      "showMapMarker": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000104",
+      "mapRefId": "00000000-0000-4000-8000-000000000102",
+      "name": "Researcher",
+      "x": 12,
+      "y": 13,
+      "elevation": 0,
+      "spriteRegion": 2,
+      "graphicsId": 7,
+      "facing": "SOUTH",
+      "interactionRootId": "00000000-0000-4000-8000-000000000113",
+      "showMapMarker": false
+    }
+  ],
+  "areas": [
+    {
+      "id": "00000000-0000-4000-8000-000000000105",
+      "mapRefId": "00000000-0000-4000-8000-000000000102",
+      "name": "Research grove",
+      "x": 10,
+      "y": 10,
+      "width": 8,
+      "height": 8,
+      "method": "WALK",
+      "entries": [
+        {
+          "speciesId": 280,
+          "minLevel": 12,
+          "maxLevel": 15,
+          "weight": 3
+        },
+        {
+          "speciesId": 74,
+          "minLevel": 10,
+          "maxLevel": 14,
+          "weight": 1
+        }
+      ],
+      "showMapMarker": true
+    }
+  ],
+  "storyNodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000111",
+      "kind": "TALK_TO_NPC",
+      "text": "Please find our researcher.",
+      "objectiveId": "00000000-0000-4000-8000-000000000121",
+      "nextNodeId": "00000000-0000-4000-8000-000000000112"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000112",
+      "kind": "ENTER_AREA",
+      "objectiveId": "00000000-0000-4000-8000-000000000122",
+      "nextNodeId": "00000000-0000-4000-8000-000000000113"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000113",
+      "kind": "TALK_TO_NPC",
+      "text": "Merci! Catch a Ralts in this grove.",
+      "speakerPlacementId": "00000000-0000-4000-8000-000000000104",
+      "objectiveId": "00000000-0000-4000-8000-000000000123",
+      "nextNodeId": "00000000-0000-4000-8000-000000000114"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000114",
+      "kind": "CATCH_SPECIES",
+      "objectiveId": "00000000-0000-4000-8000-000000000124",
+      "nextNodeId": "00000000-0000-4000-8000-000000000115"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000115",
+      "kind": "TALK_TO_NPC",
+      "objectiveId": "00000000-0000-4000-8000-000000000125",
+      "nextNodeId": "00000000-0000-4000-8000-000000000116"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000116",
+      "kind": "GIVE_ITEM",
+      "rewardId": "00000000-0000-4000-8000-000000000131",
+      "nextNodeId": "00000000-0000-4000-8000-000000000117"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000117",
+      "kind": "COMPLETE",
+      "text": "Research complete!"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "00000000-0000-4000-8000-000000000121",
+      "kind": "TALK_TO_NPC",
+      "targetId": "00000000-0000-4000-8000-000000000103",
+      "count": 1
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000122",
+      "kind": "ENTER_AREA",
+      "targetId": "00000000-0000-4000-8000-000000000105",
+      "count": 1
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000123",
+      "kind": "TALK_TO_NPC",
+      "targetId": "00000000-0000-4000-8000-000000000104",
+      "count": 1
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000124",
+      "kind": "CATCH_SPECIES",
+      "targetId": "00000000-0000-4000-8000-000000000105",
+      "speciesId": 280,
+      "count": 1
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000125",
+      "kind": "TALK_TO_NPC",
+      "targetId": "00000000-0000-4000-8000-000000000103",
+      "count": 1
+    }
+  ],
+  "quests": [
+    {
+      "id": "00000000-0000-4000-8000-000000000130",
+      "title": "Find the researcher",
+      "objectiveIds": [
+        "00000000-0000-4000-8000-000000000121",
+        "00000000-0000-4000-8000-000000000122",
+        "00000000-0000-4000-8000-000000000123",
+        "00000000-0000-4000-8000-000000000124",
+        "00000000-0000-4000-8000-000000000125"
+      ],
+      "rewardIds": [
+        "00000000-0000-4000-8000-000000000131"
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "id": "00000000-0000-4000-8000-000000000131",
+      "itemId": 1,
+      "quantity": 3
+    }
+  ],
+  "tradeOffers": []
+}

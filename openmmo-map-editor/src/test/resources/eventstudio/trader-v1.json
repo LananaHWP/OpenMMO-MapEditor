@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "revision": 0,
+  "title": "24-hour Onix trader",
+  "description": "Synthetic contract fixture",
+  "schedule": {
+    "kind": "DURATION_FROM_PUBLICATION",
+    "durationSeconds": 86400
+  },
+  "maps": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "regionId": 2,
+      "bankId": 16,
+      "mapId": 0,
+      "catalogRevision": "synthetic-v1",
+      "sourceKey": "synthetic/route",
+      "frame": {
+        "originX": 0,
+        "originY": 0,
+        "width": 32,
+        "height": 24,
+        "runtimeFrame": "LOCAL_TILES",
+        "verified": true
+      }
+    }
+  ],
+  "placements": [
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "mapRefId": "00000000-0000-4000-8000-000000000002",
+      "name": "Onix trader",
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "spriteRegion": 2,
+      "graphicsId": 7,
+      "facing": "SOUTH",
+      "interactionRootId": "00000000-0000-4000-8000-000000000004",
+      "showMapMarker": true
+    }
+  ],
+  "areas": [],
+  "storyNodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "kind": "SAY",
+      "text": "Bonjour! Trade a Geodude for my shiny Onix?",
+      "speakerPlacementId": "00000000-0000-4000-8000-000000000003",
+      "nextNodeId": "00000000-0000-4000-8000-000000000005"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "kind": "CHOICE",
+      "text": "Would you like to trade?",
+      "choices": [
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "text": "Review the offer",
+          "nextNodeId": "00000000-0000-4000-8000-000000000008"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "text": "Maybe later",
+          "nextNodeId": "00000000-0000-4000-8000-000000000009"
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "kind": "EXCHANGE_POKEMON",
+      "tradeOfferId": "00000000-0000-4000-8000-000000000010",
+      "nextNodeId": "00000000-0000-4000-8000-000000000009"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "kind": "END",
+      "text": "See you soon!"
+    }
+  ],
+  "objectives": [],
+  "quests": [],
+  "rewards": [],
+  "tradeOffers": [
+    {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "placementId": "00000000-0000-4000-8000-000000000003",
+      "requiredPokemon": {
+        "speciesId": 74,
+        "minLevel": 5,
+        "maxLevel": 100
+      },
+      "offeredPokemon": {
+        "speciesId": 95,
+        "level": 20,
+        "shiny": true,
+        "formId": 0,
+        "moveIds": []
+      },
+      "onePerAccount": true,
+      "totalStock": 25
+    }
+  ]
+}

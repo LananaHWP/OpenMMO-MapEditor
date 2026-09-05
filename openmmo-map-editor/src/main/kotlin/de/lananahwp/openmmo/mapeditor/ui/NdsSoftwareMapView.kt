@@ -73,6 +73,10 @@ class NdsSoftwareMapView(
   var paintMode: PaintMode = PaintMode.TILE
   override var markers: List<NdsEventMarker> = emptyList()
 
+  /** Studio sidecar rectangles, local x/z tiles. These do not modify the map grid. */
+  var eventAreas: List<java.awt.Rectangle> = emptyList()
+  var eventMarkersOnTop: Boolean = false
+
   override var walkSurfaceTriangles: List<de.lananahwp.openmmo.mapeditor.core.NdsTri> = emptyList()
     set(value) {
       field = value
@@ -349,9 +353,22 @@ class NdsSoftwareMapView(
     drawFaces(g2, ground)
     drawFaces(g2, lines)
     drawFaces(g2, tiles)
-    drawFaces(g2, markerFaces)
+    if (!eventMarkersOnTop) drawFaces(g2, markerFaces)
     drawTexturedTriangles(g2)
     drawWalkSurfaceTriangles(g2, cam)
+    if (eventMarkersOnTop) drawFaces(g2, markerFaces)
+    for (area in eventAreas) {
+      val corners = listOf(area.x to area.y, area.x + area.width to area.y,
+          area.x + area.width to area.y + area.height, area.x to area.y + area.height)
+          .map { (x, z) -> gx(x.toDouble(), z.toDouble()).also { it[1] = 0.2 } }
+          .mapNotNull { project(viewCoords(cam, it)) }
+      if (corners.size == 4) {
+        val xs = corners.map { it[0].toInt() }.toIntArray()
+        val ys = corners.map { it[1].toInt() }.toIntArray()
+        g2.color = Color(60, 180, 245, 65); g2.fillPolygon(xs, ys, 4)
+        g2.color = Color(80, 200, 255); g2.drawPolygon(xs, ys, 4)
+      }
+    }
   }
 
   /** Draws ROM BDHC after the scene as a non-interactive cyan debug overlay. */
